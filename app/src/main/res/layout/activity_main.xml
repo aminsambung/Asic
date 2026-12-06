@@ -11,6 +11,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
+        <!-- Judul Aplikasi -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -20,7 +21,7 @@
             android:textStyle="bold"
             android:layout_marginBottom="12dp"/>
 
-        <!-- Input API Key -->
+        <!-- Input API Key & Tombol Simpan -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -50,7 +51,7 @@
                 android:textColor="#FFFFFF"/>
         </LinearLayout>
 
-        <!-- Pilihan Mode -->
+        <!-- Pilihan Mode AI -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -67,7 +68,7 @@
             android:paddingHorizontal="8dp"
             android:layout_marginBottom="12dp"/>
 
-        <!-- Area Upload Gambar Referensi -->
+        <!-- Area Upload Gambar Referensi (Slot 1 & Slot 2) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -85,7 +86,7 @@
                 <ImageView
                     android:id="@+id/ivRef1"
                     android:layout_width="match_parent"
-                    android:layout_height="130dp"
+                    android:layout_height="120dp"
                     android:background="#1E1E1E"
                     android:scaleType="centerCrop"
                     android:src="@android:drawable/ic_menu_gallery"/>
@@ -93,10 +94,22 @@
                 <Button
                     android:id="@+id/btnPick1"
                     android:layout_width="match_parent"
-                    android:layout_height="40dp"
-                    android:text="Gambar 1 (Subjek)"
+                    android:layout_height="38dp"
+                    android:layout_marginTop="4dp"
+                    text="Pilih 1"
+                    android:text="Pilih Gambar 1"
                     android:textSize="11sp"
                     android:backgroundTint="#333333"
+                    android:textColor="#FFFFFF"/>
+
+                <Button
+                    android:id="@+id/btnReset1"
+                    android:layout_width="match_parent"
+                    android:layout_height="34dp"
+                    android:layout_marginTop="2dp"
+                    android:text="Hapus"
+                    android:textSize="10sp"
+                    android:backgroundTint="#552222"
                     android:textColor="#FFFFFF"/>
             </LinearLayout>
 
@@ -111,7 +124,7 @@
                 <ImageView
                     android:id="@+id/ivRef2"
                     android:layout_width="match_parent"
-                    android:layout_height="130dp"
+                    android:layout_height="120dp"
                     android:background="#1E1E1E"
                     android:scaleType="centerCrop"
                     android:src="@android:drawable/ic_menu_gallery"/>
@@ -119,29 +132,40 @@
                 <Button
                     android:id="@+id/btnPick2"
                     android:layout_width="match_parent"
-                    android:layout_height="40dp"
-                    android:text="Gambar 2 (Wajah/Baju/Aset)"
+                    android:layout_height="38dp"
+                    android:layout_marginTop="4dp"
+                    android:text="Pilih Gambar 2"
                     android:textSize="11sp"
                     android:backgroundTint="#333333"
+                    android:textColor="#FFFFFF"/>
+
+                <Button
+                    android:id="@+id/btnReset2"
+                    android:layout_width="match_parent"
+                    android:layout_height="34dp"
+                    android:layout_marginTop="2dp"
+                    android:text="Hapus"
+                    android:textSize="10sp"
+                    android:backgroundTint="#552222"
                     android:textColor="#FFFFFF"/>
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Prompt Tambahan -->
+        <!-- Kolom Prompt Teks Tambahan -->
         <EditText
             android:id="@+id/etPrompt"
             android:layout_width="match_parent"
             android:layout_height="100dp"
             android:background="#1E1E1E"
             android:gravity="top|start"
-            android:hint="Tulis instruksi detail (misal: Ganti baju subjek dengan baju di Gambar 2, pencahayaan sinematik)..."
+            android:hint="Tulis instruksi detail (misal: Ganti pakaian subjek, ubah latar belakang, dll)..."
             android:padding="12dp"
             android:textColor="#FFFFFF"
             android:textColorHint="#888888"
             android:textSize="14sp"
             android:layout_marginBottom="12dp"/>
 
-        <!-- Tombol Generate -->
+        <!-- Tombol Eksekusi Generate -->
         <Button
             android:id="@+id/btnGenerate"
             android:layout_width="match_parent"
@@ -152,6 +176,7 @@
             android:textStyle="bold"
             android:layout_marginBottom="12dp"/>
 
+        <!-- Progress Bar & Status -->
         <ProgressBar
             android:id="@+id/progressBar"
             android:layout_width="wrap_content"
@@ -169,7 +194,7 @@
             android:textSize="12sp"
             android:layout_marginBottom="12dp"/>
 
-        <!-- Hasil Gambar -->
+        <!-- Hasil Gambar Generasi AI -->
         <ImageView
             android:id="@+id/ivResult"
             android:layout_width="match_parent"
@@ -178,6 +203,7 @@
             android:scaleType="fitCenter"
             android:layout_marginBottom="12dp"/>
 
+        <!-- Tombol Simpan ke Galeri HP -->
         <Button
             android:id="@+id/btnSaveResult"
             android:layout_width="match_parent"
@@ -185,7 +211,8 @@
             android:backgroundTint="#00796B"
             android:text="SIMPAN KE GALERI"
             android:textColor="#FFFFFF"
-            android:visibility="gone"/>
+            android:visibility="gone"
+            android:layout_marginBottom="24dp"/>
 
     </LinearLayout>
 </ScrollView>
