@@ -1,4 +1,4 @@
-name: Build APK
+name: Build NanoStudio APK
 
 on:
   push:
@@ -9,28 +9,25 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout Kode
         uses: actions/checkout@v4
 
       - name: Setup JDK 17
         uses: actions/setup-java@v4
         with:
-          distribution: 'temurin'
           java-version: '17'
+          distribution: 'temurin'
 
-      - name: Setup Gradle 8.5
+      - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
         with:
-          gradle-version: 8.5
-
-      - name: Verify Gradle version
-        run: gradle --version
+          gradle-version: '8.7'
 
       - name: Build Debug APK
-        run: gradle assembleDebug --no-daemon --stacktrace
+        run: gradle assembleDebug
 
-      - name: Upload APK
+      - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Asic-Debug-APK
-          path: app/build/outputs/apk/debug/*.apk
+          name: NanoStudioAI-debug
+          path: app/build/outputs/apk/debug/app-debug.apk
