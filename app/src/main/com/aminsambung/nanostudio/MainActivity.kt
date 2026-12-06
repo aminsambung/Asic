@@ -35,6 +35,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var ivRef2: ImageView
     private lateinit var btnPick1: Button
     private lateinit var btnPick2: Button
+    private lateinit var btnReset1: Button
+    private lateinit var btnReset2: Button
     private lateinit var etPrompt: EditText
     private lateinit var btnGenerate: Button
     private lateinit var progressBar: ProgressBar
@@ -55,13 +57,16 @@ class MainActivity : AppCompatActivity() {
 
     private val pickImageLauncher = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
         uri?.let {
-            val bmp = decodeAndResizeBitmap(it, 1024)
+            // Batasi ukuran maksimal ke 800px agar aman dari payload limit & Out of Memory
+            val bmp = decodeAndResizeBitmap(it, 800)
             if (activePickSlot == 1) {
                 bitmapRef1 = bmp
                 ivRef1.setImageBitmap(bmp)
+                Toast.makeText(this, "Gambar 1 dimuat", Toast.LENGTH_SHORT).show()
             } else {
                 bitmapRef2 = bmp
                 ivRef2.setImageBitmap(bmp)
+                Toast.makeText(this, "Gambar 2 dimuat", Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -77,6 +82,13 @@ class MainActivity : AppCompatActivity() {
         ivRef2 = findViewById(R.id.ivRef2)
         btnPick1 = findViewById(R.id.btnPick1)
         btnPick2 = findViewById(R.id.btnPick2)
+        
+        // Inisialisasi Tombol Reset (Pastikan tambahkan button reset di XML jika diperlukan, atau buat dinamis)
+        // Jika belum ada di XML, Anda bisa menambahkan 2 Button kecil di bawah ImageView referensi.
+        // Contoh deklarasi ID jika ditambahkan di XML: btnReset1 dan btnReset2
+        btnReset1 = findViewById(R.id.btnReset1)
+        btnReset2 = findViewById(R.id.btnReset2)
+
         etPrompt = findViewById(R.id.etPrompt)
         btnGenerate = findViewById(R.id.btnGenerate)
         progressBar = findViewById(R.id.progressBar)
@@ -110,6 +122,18 @@ class MainActivity : AppCompatActivity() {
         btnPick2.setOnClickListener {
             activePickSlot = 2
             pickImageLauncher.launch("image/*")
+        }
+
+        btnReset1.setOnClickListener {
+            bitmapRef1 = null
+            ivRef1.setImageResource(android.R.drawable.ic_menu_gallery)
+            Toast.makeText(this, "Gambar 1 dikosongkan", Toast.LENGTH_SHORT).show()
+        }
+
+        btnReset2.setOnClickListener {
+            bitmapRef2 = null
+            ivRef2.setImageResource(android.R.drawable.ic_menu_gallery)
+            Toast.makeText(this, "Gambar 2 dikosongkan", Toast.LENGTH_SHORT).show()
         }
 
         btnGenerate.setOnClickListener {
@@ -152,7 +176,6 @@ class MainActivity : AppCompatActivity() {
 
         CoroutineScope(Dispatchers.IO).launch {
             try {
-                // Endpoint Resmi Model Nano Banana (Gemini 2.5 Flash Image)
                 val url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=$apiKey"
 
                 val partsArray = JSONArray()
@@ -257,7 +280,8 @@ class MainActivity : AppCompatActivity() {
 
     private fun bitmapToBase64(bitmap: Bitmap): String {
         val outputStream = ByteArrayOutputStream()
-        bitmap.compress(Bitmap.CompressFormat.JPEG, 85, outputStream)
+        // Kompresi JPEG ke 70% agar ukuran byte aman dan tidak boros kuota request API
+        bitmap.compress(Bitmap.CompressFormat.JPEG, 70, outputStream)
         return Base64.encodeToString(outputStream.toByteArray(), Base64.NO_WRAP)
     }
 
