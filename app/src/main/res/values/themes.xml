@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.Veritas" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">#050B18</item>
+        <item name="android:navigationBarColor">#050B18</item>
+        <item name="android:windowBackground">#050B18</item>
+    </style>
+</resources>
